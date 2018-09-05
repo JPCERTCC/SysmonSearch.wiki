@@ -1,5 +1,5 @@
-**1. [Start SysmonSearch](#Start-SysmonSearch)**  
-**2. [Accessing the Kibana interface](#Accessing-the-Kibana-interface)**  
+**1. [Start SysmonSearch](#start-sysmonsearch)**  
+**2. [Accessing the Kibana interface](#accessing-the-kibana-interface)**  
 
 # Start SysmonSearch
 Start Elasticsearch, Kibana and StixIoC Server by the following command:
