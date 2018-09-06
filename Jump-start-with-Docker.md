@@ -14,7 +14,7 @@ $ git clone https://github.com/JPCERTCC/SysmonSearch-Private.git
 $ cd SysmonSearch/docker/
 ```
 
-1. Specify proxy server, if needed:
+3. Specify proxy server, if needed:
 ```
 $ vi docker-compose.yml
 ```

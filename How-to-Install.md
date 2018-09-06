@@ -77,7 +77,6 @@ modify the line as follows:
 ```
 export JPCERT_HOME=[absolute path of script directory]
 ```
-<!-- ここ一行なんか必要なんじゃ? -->
 ```
 $ vi collection_statistical_data_setting.py
 ```
