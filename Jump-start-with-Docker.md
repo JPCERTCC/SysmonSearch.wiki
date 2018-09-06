@@ -6,7 +6,7 @@ The following settings are assumed to build on Linux (Ubuntu).
 # How to Install
 1. Clone SysmonSearch git repository  
 ```
-$ git clone https://github.com/JPCERTCC/SysmonSearch-Private.git
+$ git clone https://github.com/JPCERTCC/SysmonSearch.git
 ```
 
 2. Move to `docker` directory
