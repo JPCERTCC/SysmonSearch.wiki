@@ -5,8 +5,9 @@
 
 # Precondition
 * The following instruction is optimized for Linux (Ubuntu).
-* Please download Elasticsearch v6.2.3 from [this site](https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-oss-6.2.3.tar.gz), and extract it. This directry is referred to as $ES_HOME hereafter.
-* Download Kibana v6.2.3 from [this site](https://artifacts.elastic.co/downloads/kibana/kibana-6.2.3-linux-x86_64.tar.gz), and extract it. This directry is referred to as $KIBANA_HOME hereafter.
+* SysmonSearch supports Elasticsearch and Kibana for versions v6.X.
+* Please download Elasticsearch v6.X from [this site](https://www.elastic.co/downloads/past-releases), and extract it. This directry is referred to as $ES_HOME hereafter.
+* Download Kibana v6.X from [this site](https://www.elastic.co/downloads/past-releases), and extract it. This directry is referred to as $KIBANA_HOME hereafter.
 * Please clone SysmonSearch git repository.
 ```
 $ git clone https://github.com/JPCERTCC/SysmonSearch.git
