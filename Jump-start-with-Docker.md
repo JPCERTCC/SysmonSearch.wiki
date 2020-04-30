@@ -6,7 +6,7 @@ The following settings are assumed to build on Linux (Ubuntu).
 # How to Install
 1. Clone SysmonSearch git repository  
 ```
-$ git clone https://github.com/JPCERTCC/SysmonSearch.git
+$ git clone https://github.com/JPCERTCC/SysmonSearch-Private.git
 ```
 
 2. Move to `docker` directory
@@ -56,9 +56,9 @@ Kibana plugin is compiled only at the first startup. Therefore, you can not acce
 # Set scheduled tasks
 Add following to your crontab:
 ```
-0,30 * * * * docker exec -it docker-sysmonsearch-kibana  sh -c "sh /root/script/exec_collection_statistical_data.sh"
-0,30 * * * * docker exec -it docker-sysmonsearch-kibana  sh -c "python /root/script/collection_alert_data.py"
-0 1 * * * docker exec -it docker-sysmonsearch-kibana  sh -c "DATE=`date -d \"-1 day\" \"+%Y.%m.%d\"`;sh /root/script/exec_collection_statistical_data.sh $DATE"
+0,30 * * * * docker exec -it docker_stixioc-import-server  sh -c "sh /root/script/exec_collection_statistical_data.sh"
+0,30 * * * * docker exec -it docker_stixioc-import-server  sh -c "python /root/script/collection_alert_data.py"
+0 1 * * * docker exec -it docker_stixioc-import-server  sh -c "DATE=`date -d \"-1 day\" \"+%Y.%m.%d\"`;sh /root/script/exec_collection_statistical_data.sh $DATE"
 
 ```
 
@@ -84,7 +84,7 @@ $ docker-compose stop
 
 # Accessing the Kibana
 Access http://[Server IP address]:5601/
-![SysmonSearch search](https://github.com/JPCERTCC/SysmonSearch/blob/master/images/SysmonSearch-search.png)
+![SysmonSearch search](https://github.com/JPCERTCC/SysmonSearch-Private/blob/master/images/SysmonSearch-search.png)
 
 ---
 

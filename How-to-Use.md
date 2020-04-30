@@ -1,25 +1,28 @@
-**1. [Start SysmonSearch](#start-sysmonsearch)**  
-**2. [Accessing the Kibana interface](#accessing-the-kibana-interface)**  
-
 # Start SysmonSearch
-Start Elasticsearch, Kibana and StixIoC Server by the following command:
-```
+
+Start Elasticsearch, Kibana and StixIoC server:
+```bash
 # Elasticsearch service start
-$ ./$ES_HOME/bin/elasticsearch
+$ $ES_HOME/bin/elasticsearch
 
 # Kibana service start
-$ ./$KIBANA_HOME/bin/kibana
+$ $KIBANA_HOME/bin/kibana
 
 # StixIoC service start
+# Actibate venv before execute python
 $ cd SysmonSearch/stixioc-import-server/
-$ virtualenv .env
-$ source .env/bin/activate
 $ python server.py
 ```
 
-# Accessing the Kibana interface
-Access http://[Kibana Server IP address]:5601/ .
-![SysmonSearch search](https://github.com/JPCERTCC/SysmonSearch/blob/master/images/SysmonSearch-search.png)
-### Supported browsers  
-* Mozilla Firefox
-* Google Chrome
+## If using docker:
+Execute docker-compose in SysmonSearch/docker directory:
+```bash
+$ cd SysmonSearch/docker/
+$ docker-compose up
+```
+
+---
+
+# Access Kibana
+
+Access `http://[Kibana Server IP address]:5601/` with a web browser.

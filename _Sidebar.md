@@ -1,25 +1,31 @@
-# Manual
+**[Manual](Home)**
 
-1. [Home](Home)
-2. [How to Install](How-to-Install)
-    1. [Elasticsearch Setup](How-to-Install#elasticsearch-setup)
-    2. [Kibana Setup](How-to-Install#kibana-setup)
-    3. [StixIoc Server Setup](How-to-Install#stixioc-server-setup)
-    4. [Client Setup](How-to-Install#client-setup)
-3. [How to Use](How-to-Use)
-    1. [Start SysmonSearch](How-to-Use#start-sysmonsearch)
-    2. [Accessing the Kibana interface](How-to-Use#accessing-the-kibana-interface)
-4. [Jump start with Docker](Jump-start-with-Docker)
+1. [Install](Install)
+    1. [Elasticsearch Server Setup](Install#Elasticsearch-Server-Setup)
+    2. [Kibana Server Setup](Install#Kibana-Server-Setup)
+    3. [StixIoc Server Setup](Install#StixIoc-Server-Setup)
+    4. [Client Setup](Install#Client-Setup)
+2. [Setup with Docker](Setup-with-Docker)
+3. [Client Setup](Client-Setup)
+4. [How to Use](How-to-Use)
+    1. [Start SysmonSearch](How-to-Use#Start-SysmonSearch)
+    2. [Access Kibana](How-to-Use#Access-Kibana)
 
-# マニュアル(日本語)
+Appendix. [Install the React version](Install-the-React-version)
 
-1. [ホーム](ホーム)
-2. [インストール](インストール)
+---
+
+**[マニュアル(日本語)](ホーム)**
+
+1. [インストール](インストール)
     1. [Elasticsearchサーバセットアップ](インストール#elasticsearchサーバセットアップ)
     2. [Kibanaサーバセットアップ](インストール#kibanaサーバセットアップ)
     3. [StixIocサーバセットアップ](インストール#stixiocサーバセットアップ)
-    4. [クライアントセットアップ](#クライアントセットアップ)
-3. [使用方法](使用方法)
+    4. [クライアントのセットアップ](インストール#クライアントのセットアップ)
+2. [Dockerでの構築](dockerでの構築)
+3. [クライアントのセットアップ](クライアントのセットアップ)
+4. [使用方法](使用方法)
     1. [SysmonSearchの起動](使用方法#sysmonsearchの起動)
     2. [Kibanaへアクセス](使用方法#kibanaへアクセス)
-4. [Dockerでの構築](dockerでの構築)
+
+Appendix. [Reactバージョンのインストール](Reactバージョンのインストール)

@@ -1,110 +1,85 @@
-## 前提
+# 前提
 本インストール手順はLinux (Ubuntu) で動作を確認しております。
 
----
+環境には、あらかじめ[docker-compose](https://docs.docker.com/compose/install/)をインストールしてください。
 
-## 構築手順
-1. SysmonSearchリポジトリをクローンします。
-```
+# 構築手順
+SysmonSearchリポジトリをクローンし、dockerディレクトリに移動します。
+```bash
 $ git clone https://github.com/JPCERTCC/SysmonSearch.git
-```
-2. `docker`ディレクトに移動します。
-```
 $ cd SysmonSearch/docker/
 ```
-3. proxy内の環境である場合、proxyを設定します。
-```
-$ vi docker-compose.yml
-```
-以下のように変更します:
-```
-26、38行目
-        args:
-          - http_proxy=[proxy_server_URL]
-          - https_proxy=[proxy_server_URL]
-```
-4. ホストOSに仮想メモリを設定します。  
-```
-$ sysctl -w vm.max_map_count=262144
-```
-5. `setup.sh`を実行します。
-```
-$ chmod +x setup.sh
-$ ./setup.sh
-```
-6. docker環境をbuildする  
-```
-$ docker-compose build
-```
-buildには約10分～20分かかります。
 
----
+プロキシサーバを使用している環境である場合、設定ファイルにプロキシサーバの URL を記述してください。
+```bash
+$ vim docker-compose.yml
 
-## コンテナの起動方法
+# 以下の箇所にプロキシサーバの URL を設定します。
+      args:
+        - http_proxy=[proxy_server_URL]
+        - https_proxy=[proxy_server_URL]
 ```
-$ docker-compose up -d
-```
-初回起動時のみKibanaプラグインをコンパイルしているため、完了するまでKibanaへアクセスできません。
 
----
-
-## Cron設定
-以下をホストOSにcrontabに設定します。
+setup.shを実行します。
 ```
-0,30 * * * * docker exec -it docker-sysmonsearch-kibana  sh -c "sh /root/script/exec_collection_statistical_data.sh"
-0,30 * * * * docker exec -it docker-sysmonsearch-kibana  sh -c "python /root/script/collection_alert_data.py"
-0 1 * * * docker exec -it docker-sysmonsearch-kibana  sh -c "DATE=`date -d \"-1 day\" \"+%Y.%m.%d\"`;sh /root/script/exec_collection_statistical_data.sh $DATE"
+$ sh ./setup.sh
 ```
 
 ---
 
-## Index Template 設定
-以下コマンドを実行し、index template を設定します。
+# コンテナの起動
+
+以下のコマンドでコンテナが起動します。
 ```
-$ curl -XPUT http://[ElasticserachサーバのIPアドレス]:9200/_template/template1 -d@kibana/script/template1.json -H "Content-Type: application/json"
-$ curl -XPUT http://[ElasticserachサーバのIPアドレス]:9200/_template/template2 -d@kibana/script/template2.json -H "Content-Type: application/json"
-$ curl -XPUT http://[ElasticserachサーバのIPアドレス]:9200/_template/template3 -d@kibana/script/template3.json -H "Content-Type: application/json"
+$ docker-compose up
+```
+
+
+## コンテナの動作確認
+
+### elasticsearch
+
+localhostのポート9200で稼働している場合:
+```bash
+$ curl localhost:9200
+```
+### kibana
+
+Webブラウザから、`[Server IP address]:5601`にアクセスします。 
+
+なお、kibana のコンテナの初回起動時はプラグインのコンパイルが行われ、完了まで数分ほどかかります。
+
+### stixioc-import-server
+
+localhostのポート56020で稼働している場合:
+```bash
+# docker ディレクトリ内で実行する場合
+$ curl localhost:56020/convert/ioc -F 'file=@../stixioc-import-server/data/sample.ioc.xml'
 ```
 
 ---
 
-## コンテナの停止方法
+# Cron設定
+以下をホストOSのcrontabに設定します。
 ```
-$ docker-compose stop
+DATE=`date -d \"-1 day\" \"+%Y.%m.%d\"`
+0,30 * * * * docker exec docker-stixioc-import-server python ../script/collection_statistical_data.py
+0,30 * * * * docker exec docker-stixioc-import-server python ../script/collection_alert_data.py
+0 1 * * * docker exec docker-stixioc-import-server python ../script/collection_statistical_data.py $DATE
 ```
 
+スクリプトが正しく動作するように設定を編集してください。
+```shell
+$ vim script/collection_statistical_data_setting.py
+
+# INDEX_NAME_ORG にはインデックス名から年月日を削ったものを設定してください
+# インデックス名が winlogbeat-yyyy.mm.dd の場合
+INDEX_NAME_ORG = "winlogbeat"
+# インデックス名が winlogbeat-7.5.1-yyyy.mm.dd の場合
+INDEX_NAME_ORG = "winlogbeat-7.5.1"
+```
 ---
 
-## Kibanaアクセス方法
-Webブラウザから、`http://[Server IP address]:5601/`にアクセスします。
-![SysmonSearch search](https://github.com/JPCERTCC/SysmonSearch/blob/master/images/SysmonSearch-search.png)
+# クライアントのセットアップ
 
----
-
-## クライアントセットアップ
-### Sysmonインストール
-[Sysmon](https://docs.microsoft.com/en-us/sysinternals/downloads/sysmon)をダウンロードし、インストールしてください。
-
-### Winlogbeatインストール
-[Winlogbeat](https://www.elastic.co/jp/downloads/beats/winlogbeat)をダウンロードし、[インストール](https://www.elastic.co/guide/en/beats/winlogbeat/current/winlogbeat-getting-started.html)してください。
-#### Winlogbeat設定ファイルの編集
-ElasticSearchサーバのIPアドレスを設定する。
-```
-output.elasticsearch:
-  # Array of hosts to connect to.
-  hosts: ["ElasticserachサーバのIPアドレス:9200"]
-```
-Sysmonのイベントログを送信する設定をする。
-```
-winlogbeat.event_logs:
-  - name: "Microsoft-Windows-Sysmon/Operational"
-    ignore_older: 72h
-```
-テンプレートの自動読み込み設定を無効化する。
-```
-setup.template.enabled: false
-```
-index名を変更する。
-```
-output.elasticsearch.index: "winlogbeat-%{+yyyy.MM.dd}"
-```
+[クライアントのセットアップ](クライアントのセットアップ)を参照してください。
